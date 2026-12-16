@@ -1,4 +1,5 @@
 <script setup>
+import LikeButton from './likeButton.vue';
     defineProps({
         article: {
             type: Object,
@@ -15,6 +16,7 @@
             <span> {{ article.author }} </span>
             <span> {{ article.published_at }} </span>
         </div>
+        <LikeButton type="article" :id="article.id" :initial-count="article.likes || 0" />
     </header>
     <div class="content">
         <div v-for="(paragraph, index) in article.paragraphs" :key="index" class="paragraph">

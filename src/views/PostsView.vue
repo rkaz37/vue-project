@@ -31,8 +31,8 @@
     .article-page {
         display: grid;
         grid-template-columns: 260px minmax(0, 1fr);
-        gap: 30px;
-        width: calc(100% - 60px);
+        gap: 35px;
+        width: calc(100% - 80px);
         max-width: 1500px;
         margin: 35px auto;
         align-items: start;

@@ -40,4 +40,25 @@
         margin: 60px auto;
         color: #777;
     }
+
+    .like-button {
+        border: 1px solid#ddd;
+        color: #777;
+        padding: 7px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.2s ease;
+
+    }
+
+    .like-button:hover {
+        border-color: #e04444;
+    }
+
+    .like-button.liked {
+        background: #ffe8e8;
+        border: #e04444;
+        color: #e04444;
+    }
 </style>

@@ -11,7 +11,5 @@
 </script>
 
 <template>
-  <div v-for="feature in featured"  :key="feature.id">
-        <PostCard :article="feature"/>
-  </div>
+  
 </template>

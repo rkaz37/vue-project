@@ -2,28 +2,84 @@ import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import  articleData  from '../data/articles.json'
 import  categoryData  from '../data/categories.json'
-//import  commentData  from '../data/comments.json'
-//import  userData  from '../data/users.json'
+import  commentData  from '../data/comments.json'
+import  userData  from '../data/users.json'
 
 
 export const useBlogStore = defineStore('BlogStore', () => {
 
-  //all data loaded
+  function loadFromStorage(key, fallback) {
+  try {
+    const data = localStorage.getItem(key)
+
+    if (data === null) {
+      return fallback
+    }
+
+    return JSON.parse(data)
+  } catch {
+    return fallback
+  }
+}
+
   const allArticles = ref(articleData.articles)
   const allCategories = ref(categoryData.categories)
 
-  //state of search tab
-  const searchQuery = ref('')
-  const selectedCategory =ref(0)
+  const likeCounts = ref(loadFromStorage('likeCounts', {}))
+  const likedItems = ref(loadFromStorage('likedItems', []))
 
+  function getLikeKey(type, id) {
+    return type + ':' + id
+  }
+
+  function isLiked(type, id) {
+    return likedItems.value.includes(getLikeKey(type, id))
+  }
+
+  function getLikeCount(type, id, initialCount = 0) {
+    const key = getLikeKey(type, id)
+
+    if (likeCounts.value[key] !== undefined) {
+      return likeCounts.value[key]
+    }
+
+    return initialCount
+  }
+
+  function toggleLike(type, id, initialCount = 0) {
+    const key = getLikeKey(type, id)
+    const count = getLikeCount(type, id, initialCount)
+
+    if (isLiked(type, id)) {
+      likedItems.value = likedItems.value.filter(item => item !== key)
+      likeCounts.value[key] = Math.max(0, count - 1)
+    } else {
+      likedItems.value.push(key)
+      likeCounts.value[key] = count + 1
+    }
+
+    // local storage
+    localStorage.setItem('likeCounts', JSON.stringify(likeCounts.value))
+    localStorage.setItem('likedItems', JSON.stringify(likedItems.value))
+  }
+
+  const likedArticles = computed(() => {
+    return allArticles.value.filter(article =>
+      isLiked('article', article.id)
+    )
+  })
+
+  // Search tab
+  const searchQuery = ref('')
+  const selectedCategory = ref(0)
 
   const filteredArticles = computed(() => {
     const query = searchQuery.value.toLowerCase().trim()
 
     return allArticles.value.filter(article => {
       const matchesSearch = article.title.toLowerCase().includes(query)
-
-      const matchesCategory = selectedCategory.value === 0 || article.category === selectedCategory.value
+      const matchesCategory = selectedCategory.value === 0 ||
+        article.category === selectedCategory.value
 
       return matchesSearch && matchesCategory
     })
@@ -37,8 +93,8 @@ export const useBlogStore = defineStore('BlogStore', () => {
     searchQuery.value = ''
   }
 
-  function getArticleById(id){
-    return allArticles.value.find((a) => a.id === id)
+  function getArticleById(id) {
+    return allArticles.value.find(article => article.id === id)
   }
 
   function getCategoryName(categoryId) {
@@ -48,7 +104,22 @@ export const useBlogStore = defineStore('BlogStore', () => {
 
     return category ? category.name : 'Unknown'
   }
-  
 
-  return { allArticles, getArticleById, searchQuery, filteredArticles, setSearchQuery, clearSearch, allCategories, selectedCategory, getCategoryName }
+  return {
+    allArticles,
+    allCategories,
+    getArticleById,
+    getCategoryName,
+    searchQuery,
+    selectedCategory,
+    filteredArticles,
+    setSearchQuery,
+    clearSearch,
+    likeCounts,
+    likedItems,
+    likedArticles,
+    isLiked,
+    getLikeCount,
+    toggleLike
+  }
 })

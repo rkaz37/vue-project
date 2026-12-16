@@ -11,3 +11,15 @@
         <RouterLink to="/profile/1"> Profile </RouterLink>
     </div>
 </template>
+
+
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin-top: 0;
+}

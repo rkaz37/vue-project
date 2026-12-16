@@ -10,6 +10,7 @@
       "category": 1,
       "featured": false,
       "tags": ["tag1", "tag2", "tag3"],
+      "likes": 7,
       "paragraphs": [
         {
           "title": "title 1",
@@ -37,6 +38,7 @@
       "category": 2,
       "featured": true,
       "tags": ["tag1", "tag2", "tag3"],
+      "likes": 21,
       "paragraphs": [
         {
           "title": "title 1",

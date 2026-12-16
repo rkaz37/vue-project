@@ -1,0 +1,19 @@
+{
+  "comments": [
+    {
+      "user_id": 1,
+      "article_id": 1,
+      "text": "adadadadad"
+    },
+    {
+      "user_id": 2,
+      "article_id": 1,
+      "text": "adadadadad"
+    },
+    {
+      "user_id": 3,
+      "article_id": 2,
+      "text": "adadadadad"
+    }
+  ]
+}

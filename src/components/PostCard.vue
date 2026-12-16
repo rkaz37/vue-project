@@ -15,18 +15,18 @@ import { useBlogStore } from '@/stores/BlogStore';
 
 <template>
         
-            <RouterLink :to="'/article/' + article.id">
-                <div class="card">
-                    <div class="header">
-                        <h2 class="title"> {{ article.title }} </h2>
-                        <div class="meta">
+            <RouterLink :to="'/article/' + article.id" class="article-link">
+                <div class="article-card">
+                    <div class="card-header">
+                        <h2 class="article-title"> {{ article.title }} </h2>
+                        <div class="article-meta">
                             <span> {{ article.author }} </span>
                             <span> {{ article.published_at }} </span>
                         </div>
                     </div>
-                    <div class="content">
-                        <img :src="article.image" :alt="article.title" class="image">
-                        <p class="excerpt"> {{ article.excerpt }} </p>
+                    <div class="card-content">
+                        <img :src="article.image" :alt="article.title" class="article-image">
+                        <p class="article-excerpt"> {{ article.excerpt }} </p>
                     </div>
                     <div class="footer">
                         <span class="category"> {{ store.getCategoryName(article.category) }} </span>
@@ -42,59 +42,71 @@ import { useBlogStore } from '@/stores/BlogStore';
 
 
 <style scoped>
-    .card {
+
+    .article-link {
+        display: block;
         width: 100%;
-        max-width: 1600px;
-        max-height: 400px;
+        min-width: 0;
+        
+    }
+    .article-card {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
         margin: 0 auto;
         padding: 25px;
         border: 1px solid #ddd;
-        border-radius: 16px;
-        
+        border-radius: 14px;
+        flex-direction: column;
+        gap: 18px;
 
     }
 
-    .card:hover {
+    .article-card:hover {
         transform: translateY(-3px);
     }
 
-    .header {
-        margin-bottom: 15px;
+    .card-header {
+        min-width: 0;
     }
 
-    .title {
-        margin: 0 0 7px 0;
-        text-align: left;
+    .article-title {
+        margin: 0 0 9px 0;
         font-size: 1.5rem;
         font-weight: 600;
         margin: 0 0 20px 0;
         color: #222;
+        overflow-wrap: anywhere;
 
     }
 
-    .meta {
+    .article-meta {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
+        flex-wrap: wrap;
         gap: 9px;
         min-width: 0;
     }
 
-    .content {
-        display: flex;
-        align-items: flex-start;
+    .card-content {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        align-items: start;
         gap: 25px;
+        min-width: 0;
     }
 
-    .image {
-        width: 220px;
-        height: 130px;
+    .article-image {
+        display: block;
+        width: 100%;
+        height: 150px;
         object-fit: cover;
         border-radius: 10px;
-        flex-shrink: 0;
     }
 
-    .excerpt {
-        flex: 1;
+    .article-excerpt {
+        min-width: 0;
         margin: 0;
         line-height: 1.7;
         font-size: 1rem;
