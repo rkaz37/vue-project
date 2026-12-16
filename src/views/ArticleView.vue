@@ -3,6 +3,7 @@
   import PostCard from '../components/PostCard.vue'
   import { useRoute, RouterLink, RouterView } from 'vue-router'
   import { useBlogStore } from '../stores/BlogStore.js'
+  import CommentSection from '../components/Comments.vue'
   import Paragraph from '../components/Paragraph.vue';
 
   const store = useBlogStore()
@@ -22,6 +23,7 @@
     <div v-else class="not-found">
         <h2>ARticle not found</h2>
     </div>
+    <CommentSection :article-id="article.id" />
 </template>
 
 <style scoped>

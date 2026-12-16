@@ -25,6 +25,32 @@ export const useBlogStore = defineStore('BlogStore', () => {
   const allArticles = ref(articleData.articles)
   const allCategories = ref(categoryData.categories)
 
+  //const comments = ref(loadFromStorage('comments', commentData.comments))
+  const comments = ref(commentData.comments)
+
+  function getComments(articleId) {
+    return comments.value.filter(
+      comment => comment.article_id === Number(articleId)
+    )
+
+  }
+
+  function addComments(articleId, text) {
+    if(text.trim() === '') return
+
+    const newComment = {
+      id: Date.now(),
+      user_id: 1,
+      article_id: Number(articleId),
+      text: text,
+      likes: 0
+    }
+
+    comments.value.push(newComment)
+
+    localStorage.setItem('comments', JSON.stringify(comments.value))
+  }
+
   const likeCounts = ref(loadFromStorage('likeCounts', {}))
   const likedItems = ref(loadFromStorage('likedItems', []))
 
@@ -120,6 +146,9 @@ export const useBlogStore = defineStore('BlogStore', () => {
     likedArticles,
     isLiked,
     getLikeCount,
-    toggleLike
+    toggleLike,
+    comments,
+    getComments,
+    addComments
   }
 })
