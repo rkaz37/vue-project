@@ -1,0 +1,31 @@
+export const useBlogStore = defineStore('BlogStore', () => {
+  const allArticles = ref(articleData.articles)
+  const allCategories = ref(categoryData.categories)
+  const searchQuery = ref('')
+
+
+  const filteredArticles = computed(() => {
+    const query = searchQuery.value.toLowerCase().trim()
+
+    if(!query) return allArticles.value
+
+    return allArticles.value.filter(article =>
+      article.title.toLowerCase().includes(query)
+    )
+  })
+
+  function setSearchQuery(query) {
+    searchQuery.value = query
+  }
+
+  function clearSearch() {
+    searchQuery.value = ''
+  }
+
+  function getArticleById(id){
+    return allArticles.value.find((a) => a.id === id)
+  }
+  
+
+  return { allArticles, getArticleById, searchQuery, filteredArticles, setSearchQuery, clearSearch, allCategories,  }
+})
