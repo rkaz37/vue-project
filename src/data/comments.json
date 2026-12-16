@@ -5,21 +5,24 @@
       "user_id": 1,
       "article_id": 1,
       "text": "adadadadad",
-      "likes": 3
+      "likes": 3,
+      "date": "2000-1-1"
     },
     {
       "id": 2,
       "user_id": 2,
       "article_id": 1,
       "text": "adadadadad",
-      "likes": 4
+      "likes": 4,
+      "date": "2000-1-2"
     },
     {
       "id": 3,
       "user_id": 3,
       "article_id": 2,
       "text": "adadadadad",
-      "likes": 5
+      "likes": 5,
+      "date": "2000-1-3"
     }
   ]
 }

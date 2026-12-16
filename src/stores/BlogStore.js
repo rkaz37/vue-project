@@ -24,14 +24,11 @@ export const useBlogStore = defineStore('BlogStore', () => {
 
   const allArticles = ref(articleData.articles)
   const allCategories = ref(categoryData.categories)
-
-  //const comments = ref(loadFromStorage('comments', commentData.comments))
-  const comments = ref(commentData.comments)
+  
+  const comments = ref(loadFromStorage('comments', commentData.comments))
 
   function getComments(articleId) {
-    return comments.value.filter(
-      comment => comment.article_id === Number(articleId)
-    )
+    return comments.value.filter(comment => comment.article_id === Number(articleId)).sort((a, b) => new Date(b.date) - new Date(a.date))
 
   }
 
@@ -43,7 +40,8 @@ export const useBlogStore = defineStore('BlogStore', () => {
       user_id: 1,
       article_id: Number(articleId),
       text: text,
-      likes: 0
+      likes: 0,
+      date: new Date().toISOString().slice(0, 10)
     }
 
     comments.value.push(newComment)

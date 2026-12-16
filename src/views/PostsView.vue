@@ -29,17 +29,61 @@
 
 <style scoped>
     .article-page {
-        display: grid;
-        grid-template-columns: 260px minmax(0, 1fr);
-        gap: 35px;
-        width: calc(100% - 80px);
-        max-width: 1500px;
-        margin: 35px auto;
-        align-items: start;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr);
+    gap: 30px;
+
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 3%;
+    align-items: start;
+}
+
+.article-sidebar {
+    min-width: 0;
+    position: sticky;
+    top: 100px;
+}
+
+.article-content {
+    min-width: 0;
+    width: 100%;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #777;
+    margin: 0;
+}
+
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+.no-articles {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+}
+
+@media (max-width: 750px) {
+    .article-page {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .article-content {
-        min-width: 0;
-        width: 100%;
+    .article-sidebar {
+        position: static;
     }
+}
 </style>
