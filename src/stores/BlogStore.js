@@ -3,10 +3,14 @@ import { defineStore } from 'pinia'
 import  articleData  from '../data/articles.json'
 import  categoryData  from '../data/categories.json'
 import  commentData  from '../data/comments.json'
-import  userData  from '../data/users.json'
 
 
 export const useBlogStore = defineStore('BlogStore', () => {
+
+  const allArticles = ref(articleData.articles)
+  const allCategories = ref(categoryData.categories)
+
+  const comments = ref(loadFromStorage('comments', commentData.comments))
 
   function loadFromStorage(key, fallback) {
   try {
@@ -22,14 +26,8 @@ export const useBlogStore = defineStore('BlogStore', () => {
   }
 }
 
-  const allArticles = ref(articleData.articles)
-  const allCategories = ref(categoryData.categories)
-  
-  const comments = ref(loadFromStorage('comments', commentData.comments))
-
   function getComments(articleId) {
     return comments.value.filter(comment => comment.article_id === Number(articleId)).sort((a, b) => new Date(b.date) - new Date(a.date))
-
   }
 
   function addComments(articleId, text) {
@@ -129,6 +127,31 @@ export const useBlogStore = defineStore('BlogStore', () => {
     return category ? category.name : 'Unknown'
   }
 
+  const readArticles = ref(JSON.parse(localStorage.getItem('readArticles')) || [])
+
+  function isRead(articleId){
+    return readArticles.value.includes(articleId)
+  }
+
+  function markAsRead(articleId){
+    if(!isRead(articleId)) {
+      readArticles.value.push(articleId)
+
+      localStorage.setItem('readArticles', JSON.stringify(readArticles.value))
+    }
+  }
+
+  const isDarkMode = ref(localStorage.getItem('darkMode') === 'true')
+
+  function toggleDarkMode() {
+    isDarkMode.value = !isDarkMode.value
+    localStorage.setItem('darkMode', isDarkMode.value)
+
+    document.documentElement.classList.toggle('dark-mode', isDarkMode.value)
+  }
+  document.documentElement.classList.toggle('dark-mode', isDarkMode.value)
+
+
   return {
     allArticles,
     allCategories,
@@ -147,6 +170,11 @@ export const useBlogStore = defineStore('BlogStore', () => {
     toggleLike,
     comments,
     getComments,
-    addComments
+    addComments,
+    readArticles,
+    isRead,
+    markAsRead,
+    isDarkMode,
+    toggleDarkMode
   }
 })

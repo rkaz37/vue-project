@@ -1,42 +1,96 @@
 @import './base.css';
 
-
 body {
-  background-color: black;
-  padding-top: 75px;
+    background-color: rgb(238, 238, 238);
+    padding-top: 75px;
+    margin: 0;
+    min-width: 320px;
 }
-
 
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-weight: normal;
+    box-sizing: border-box;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+* {
+    box-sizing: border-box;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+a {
+    text-decoration: none;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+html.dark-mode body {
+    background-color: #181818;
+    color: #eee;
+}
+
+html.dark-mode .navbar {
+    background-color: #222;
+    border-color: #444;
+}
+
+html.dark-mode .nav-logo,
+html.dark-mode .nav-links a {
+    color: #eee;
+}
+
+html.dark-mode .nav-links a.router-link-exact-active {
+    color: #e05a4f;
+}
+
+html.dark-mode .theme-button {
+    color: #eee;
+    border-color: #555;
+}
+
+html.dark-mode .theme-button:hover {
+    background-color: #444;
+}
+
+html.dark-mode .article-card,
+html.dark-mode .sidebar,
+html.dark-mode .empty-featured {
+    background-color: #252525;
+    border-color: #444;
+}
+
+html.dark-mode .article-title,
+html.dark-mode .section-header h2,
+html.dark-mode .title,
+html.dark-mode .header h1,
+html.dark-mode .bottom-section h2 {
+    color: #eee;
+}
+
+html.dark-mode .article-excerpt,
+html.dark-mode .article-meta,
+html.dark-mode .header p,
+html.dark-mode .section-header p {
+    color: #bbb;
+}
+
+html.dark-mode .searchbar,
+html.dark-mode .category-picker {
+    background-color: #333;
+    color: white;
+    border-color: #555;
+}
+
+html.dark-mode .bottom-section {
+    background-color: #292929;
+}
+
+html.dark-mode .hero {
+    background-color: #111;
+}
+
+html.dark-mode .empty-message {
+    background-color: #252525;
+    color: white;
 }

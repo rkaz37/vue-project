@@ -1,5 +1,9 @@
 <script setup>
     import  { RouterLink } from 'vue-router'
+
+    import { useBlogStore } from '@/stores/BlogStore';
+
+    const store = useBlogStore()
 </script>
 
 <template>
@@ -10,6 +14,9 @@
                 <RouterLink to="/"> Home </RouterLink>
                 <RouterLink to="/about"> About </RouterLink>
                 <RouterLink to="/posts"> Browse articles </RouterLink>
+                <button class="theme-button" @click="store.toggleDarkMode">
+                    {{ store.isDarkMode ? 'Light' : 'Dark' }}
+                </button>
                 <RouterLink to="/profile/1" class="profile"> Profile </RouterLink>
             </div>
         </div>
@@ -20,7 +27,7 @@
 <style scoped>
 .navbar {
     width: 100%;
-    background-color: black;
+    background-color: white;
     border-bottom: 1px solid #e5e5e5;
     padding: 18px 0;
     position: fixed;
@@ -83,5 +90,19 @@
 
 .links .profile:hover {
     border-color: #3bb417;
+}
+
+.theme-button {
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.theme-button:hover {
+    background: #eee;
 }
 </style>

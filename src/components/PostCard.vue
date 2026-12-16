@@ -15,7 +15,7 @@ import { useBlogStore } from '@/stores/BlogStore';
 
 <template>
         
-            <RouterLink :to="'/article/' + article.id" class="article-link">
+            <RouterLink :to="'/article/' + article.id" class="article-link" @click="store.markAsRead(article.id)">
                 <div class="article-card">
                     <div class="card-header">
                         <h2 class="article-title"> {{ article.title }} </h2>
@@ -27,6 +27,9 @@ import { useBlogStore } from '@/stores/BlogStore';
                     <div class="card-content">
                         <img :src="article.image" :alt="article.title" class="article-image">
                         <p class="article-excerpt"> {{ article.excerpt }} </p>
+                        <div v-if="store.isRead(article.id)" class="read-overlay">
+                            READ
+                        </div>
                     </div>
                     <div class="footer">
                         <span class="category"> {{ store.getCategoryName(article.category) }} </span>
@@ -44,100 +47,128 @@ import { useBlogStore } from '@/stores/BlogStore';
 <style scoped>
 
     .article-link {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        
-    }
-    .article-card {
-        display: flex;
-        width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
-        margin: 0 auto;
-        padding: 25px;
-        border: 1px solid #ddd;
-        border-radius: 14px;
-        flex-direction: column;
-        gap: 18px;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
 
-    }
+.article-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
 
-    .article-card:hover {
-        transform: translateY(-3px);
-    }
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 22px;
 
-    .card-header {
-        min-width: 0;
-    }
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
 
-    .article-title {
-        margin: 0 0 9px 0;
-        font-size: 1.5rem;
-        font-weight: 600;
-        margin: 0 0 20px 0;
-        color: #222;
-        overflow-wrap: anywhere;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
 
-    }
+.article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
 
-    .article-meta {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 9px;
-        min-width: 0;
-    }
+.card-header {
+    min-width: 0;
+}
 
-    .card-content {
-        display: grid;
-        grid-template-columns: 260px minmax(0, 1fr);
-        align-items: start;
-        gap: 25px;
-        min-width: 0;
-    }
+.article-title {
+    margin: 0 0 10px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #222;
+    overflow-wrap: anywhere;
+}
 
-    .article-image {
-        display: block;
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-        border-radius: 10px;
-    }
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #888;
+    font-size: 0.9rem;
+}
 
-    .article-excerpt {
-        min-width: 0;
-        margin: 0;
-        line-height: 1.7;
-        font-size: 1rem;
-        color: #555;
-        text-align: left;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 4;
-        line-clamp: 4;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        overflow-wrap: anywhere;
-    }
+.card-content {
+    display: grid;
+    grid-template-columns: minmax(180px, 30%) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+    min-width: 0;
+}
 
-    .footer {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
+.article-image {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
 
-    .category {
-        color: red;
-    }
+.article-excerpt {
+    min-width: 0;
+    margin: 0;
+    line-height: 1.7;
+    color: #555;
 
-    .tags {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 5px;
-    }
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category {
+    color: #c0392b;
+    font-weight: 600;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.post-tag {
+    color: #777;
+    font-size: 0.9rem;
+}
+.read-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+     background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    border-radius: 8px;
+}
+
 
 </style>
 

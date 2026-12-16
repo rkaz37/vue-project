@@ -27,44 +27,67 @@
 
 <style scoped>
     .sidebar {
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-        padding: 22px;
-        border-radius: 14px;
-        position: sticky;
-        top: 25px;
-        align-self: start;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
 
-    .section {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
 
-    .title{
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: #333;
-        margin: 0;
-    }
+    border: 1px solid #eee;
+    border-radius: 12px;
+    background: white;
 
-    .category-picker {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        color: #444;
-    }
+    position: sticky;
+    top: 95px;
+    align-self: start;
+}
 
-    .searchbar {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        color: #444;
-    }
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.search {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.searchbar,
+.category-picker {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.clear-button {
+    align-self: flex-start;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    background: #eee;
+    cursor: pointer;
+}
+
+.clear-button:hover {
+    background: #ddd;
+}
 </style>
