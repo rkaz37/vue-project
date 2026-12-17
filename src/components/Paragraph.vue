@@ -16,9 +16,9 @@ import LikeButton from './likeButton.vue';
         <h1 class="article-title"> {{ article.title }}</h1>
         <div class="meta">
             <span> {{ article.author }} </span>
-            <span> {{ article.published_at }} </span>
+            <span> {{ article.date }} </span>
+            <LikeButton type="article" :id="article.id" :initial-count="article.likes || 0" />
         </div>
-        <LikeButton type="article" :id="article.id" :initial-count="article.likes || 0" />
     </header>
     <div class="content">
         <div v-for="(paragraph, index) in article.paragraphs" :key="index" class="paragraph">

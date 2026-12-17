@@ -14,7 +14,7 @@
                 <RouterLink to="/"> Home </RouterLink>
                 <RouterLink to="/about"> About </RouterLink>
                 <RouterLink to="/posts"> Browse articles </RouterLink>
-                <button class="theme-button" @click="store.toggleDarkMode">
+                <button class="profile" @click="store.toggleDarkMode">
                     {{ store.isDarkMode ? 'Light' : 'Dark' }}
                 </button>
                 <RouterLink to="/profile/1" class="profile"> Profile </RouterLink>
@@ -53,6 +53,10 @@
     text-decoration: none;
 }
 
+html.dark-mode .logo {
+    color: #eee;
+}
+
 .logo span {
     color: #3bb417;
 }
@@ -75,13 +79,11 @@
     color: #3bb417;
 }
 
-/* Currently selected page */
 .links a.router-link-exact-active {
     color: #3bb417;
     font-weight: 700;
 }
 
-/* Profile link */
 .links .profile {
     border: 1px solid #ddd;
     padding: 8px 16px;

@@ -14,7 +14,7 @@
   <div class="home-page">
     <div class="title">
       <div class="title-content">
-        <h1 class="label">Discover what world of insect behold</h1>
+        <h1 class="label">Discover what the world of insect behold</h1>
         <RouterLink to="/posts" class="posts-button"> Explore articles! </RouterLink>
       </div>
     </div>
