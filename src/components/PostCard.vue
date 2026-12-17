@@ -26,7 +26,7 @@ import { useBlogStore } from '@/stores/BlogStore';
                         </div>
                     </div>
                     <div class="card-content">
-                        <img :src="baseUrl + article.image" :alt="article.title">
+                        <img :src="baseUrl + article.image" :alt="article.title" class="article-image">
                         <p class="article-excerpt"> {{ article.excerpt }} </p>
                         <div v-if="store.isRead(article.id)" class="read-overlay">
                             READ
