@@ -29,7 +29,7 @@ import { useBlogStore } from '@/stores/BlogStore';
                         <img :src="baseUrl + article.image" :alt="article.title" class="article-image">
                         <p class="article-excerpt"> {{ article.excerpt }} </p>
                         <div v-if="store.isRead(article.id)" class="read-overlay">
-                            READ
+                            Read
                         </div>
                     </div>
                     <div class="footer">
@@ -158,10 +158,10 @@ import { useBlogStore } from '@/stores/BlogStore';
     height: 100%;
 
     display: flex;
-    align-items: center;
+    align-items: end;
     justify-content: center;
 
-     background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.5);
     color: white;
     font-size: 1.5rem;
     font-weight: bold;

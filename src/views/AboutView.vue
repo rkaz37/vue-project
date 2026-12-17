@@ -83,4 +83,6 @@ import { RouterLink } from 'vue-router'
   background: #a63d33;
 }
 
+
+
 </style>

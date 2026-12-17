@@ -43,21 +43,48 @@ const store = useBlogStore()
 
 .profile-header {
   margin-bottom: 40px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #242424;
   padding-bottom: 20px;
+}
+
+html.dark-mode .profile-header {
+  border-bottom: 1px solid #ddd;
 }
 
 .profile-header h1 {
   font-size: 32px;
   margin-bottom: 10px;
+  color: #242424;
+}
+
+html.dark-mode h1 {
+  color: #ddd;
 }
 
 .profile-header p {
-  color: #777;
+  color: #242424;
+}
+
+html.dark-mode p {
+  color: #ddd;
 }
 
 .liked-articles h2 {
   margin-bottom: 25px;
+  color: #242424;
+}
+
+html.dark-mode .liked-articles h2 {
+  color: #ddd;
+}
+
+.liked-articles h3 {
+  margin-bottom: 25px;
+  color: #242424;
+}
+
+html.dark-mode .liked-articles h3 {
+  color: #ddd;
 }
 
 .articles-list {
