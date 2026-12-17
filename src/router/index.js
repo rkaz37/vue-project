@@ -2,7 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
-  history: createWebHashHistory(), //Hash
+  history: createWebHistory(import.meta.env.BASE_URL), //Hash
   routes: [
     {
       path: '/',
