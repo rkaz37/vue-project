@@ -20,7 +20,8 @@ import LikeButton from './likeButton.vue';
     </header>
     <div class="content">
         <div v-for="(paragraph, index) in article.paragraphs" :key="index" class="paragraph">
-            <img v-if="paragraph.image" :src="paragraph.image" :alt="paragraph.title" class="image" />
+            
+            <img v-if="paragraph.image" :src="import.meta.env.BASE_URL + paragraph.image" :alt="paragraph.title" class="image">
             <h2 class="p-title"> {{ paragraph.title }} </h2>
             <p class="p-text"> {{ paragraph.text }} </p>
         </div>
