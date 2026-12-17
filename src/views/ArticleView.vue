@@ -19,11 +19,12 @@
 <template>
     <div v-if="article" class="article-container">
         <Paragraph :article="article"/>
+        <CommentSection :article-id="article.id" />
     </div>
     <div v-else class="not-found">
         <h2>ARticle not found</h2>
     </div>
-    <CommentSection :article-id="article.id" />
+    
 </template>
 
 <style scoped>

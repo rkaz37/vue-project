@@ -1,9 +1,7 @@
 <script setup>
-    import  { RouterLink } from 'vue-router'
     import { ref } from 'vue'
     import { useBlogStore } from '../stores/BlogStore'
     import LikeButton from './likeButton.vue'
-    //import { St } from 'vue-router/dist/createDataLoader-3b0912ea.js';
 
     const props = defineProps({
         articleId: {
@@ -30,12 +28,12 @@
         <h2>Comments:</h2>
 
         <form @submit.prevent="submitComment">
-            <textarea v-model="newComment" placeholder="wrtie comment..." rows="3"></textarea>
+            <textarea v-model="newComment" placeholder="write comment..." rows="2"></textarea>
             <button type="submit">Post comment</button>
         </form>
 
         <div v-for="comment in store.getComments(articleId)" :key="comment.id" class="comment">
-            <h3> {{ comment.user_id }} </h3>
+            <h3> {{ comment.user_name }} </h3>
 
             <p> {{ comment.text }} </p>
 
@@ -51,36 +49,106 @@
 <style scoped>
 .comment-section {
   margin-top: 40px;
+  padding: 25px;
+  box-sizing: border-box;
+  background: #f5f5ef;
+  color: #292e28;
+  border-radius: 8px;
 }
 
-textarea {
+.comment-section h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #bd5145;
+}
+
+.comment-section form {
+  margin-bottom: 25px;
+}
+
+.comment-section textarea {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 12px;
+  box-sizing: border-box;
   resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+  color: #292e28;
+  background: white;
+  border: 1px solid #d5d5ca;
+  border-radius: 5px;
+  outline: none;
 }
 
-form button {
+.comment-section textarea:focus {
+  border-color: #315b45;
+}
+
+.comment-section form button {
   margin-top: 10px;
-  padding: 8px 15px;
+  padding: 9px 18px;
   border: none;
+  border-radius: 5px;
   background: #315b45;
   color: white;
-  border-radius: 5px;
-  cursor: pointer;
+}
+
+.comment-section form button:hover {
+  background: #254735;
 }
 
 .comment {
-  padding: 15px 0;
-  border-bottom: 1px solid #ddd;
+  padding: 18px 0;
+  border-bottom: 1px solid #deded5;
 }
 
-.comment h4 {
-  margin-bottom: 5px;
+.comment h3 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #315b45;
 }
 
 .comment p {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.no-comments {
+  padding: 20px 0;
+  color: #777;
+  text-align: center;
+}
+
+html.dark-mode .comment-section {
+  background: #292e2a;
+  color: #eeeeea;
+}
+
+html.dark-mode .comment {
+  border-color: #444b44;
+}
+
+html.dark-mode .comment h3 {
+  color: #9cbea5;
+}
+
+html.dark-mode .comment-section textarea {
+  background: #202520;
+  color: #eeeeea;
+  border-color: #505950;
+}
+
+html.dark-mode .comment-section textarea::placeholder {
+  color: #999;
+}
+
+html.dark-mode .comment-section textarea:focus {
+  border-color: #8eae95;
+}
+html.dark-mode .no-comments {
+  color: #aaa;
 }
 </style>

@@ -15,8 +15,8 @@ import LikeButton from './likeButton.vue';
     <header class="header">
         <h1 class="article-title"> {{ article.title }}</h1>
         <div class="meta">
-            <span> {{ article.author }} </span>
-            <span> {{ article.date }} </span>
+            <span class="meta-detail"> {{ article.author }} </span>
+            <span class="meta-detail"> {{ article.date }} </span>
             <LikeButton type="article" :id="article.id" :initial-count="article.likes || 0" />
         </div>
     </header>
@@ -52,6 +52,13 @@ import LikeButton from './likeButton.vue';
         align-items: center;
         gap: 12px;
         font-size: 0.95rem;
+    }
+
+    .meta-detail {
+        color: #222;
+    }
+    html.dark-mode .meta-detail {
+    color: #eee;
     }
 
     .content {

@@ -35,7 +35,7 @@ export const useBlogStore = defineStore('BlogStore', () => {
 
     const newComment = {
       id: Date.now(),
-      user_id: 1,
+      user_name: "user1",
       article_id: Number(articleId),
       text: text,
       likes: 0,
